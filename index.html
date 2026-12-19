@@ -41,6 +41,16 @@
   .note b { color:#533818; }
   .downloads { margin-top:22px; display:flex; flex-wrap:wrap; gap:10px 16px; font-size:13px; }
   .downloads a { color:var(--blue); font-weight:650; text-decoration:none; border-bottom:1px solid rgba(76,107,158,.28); padding-bottom:1px; }
+  .compat { margin-top:20px; background:#EFF6FF; border:1px solid #D2E2FA; border-radius:18px; padding:15px 16px; }
+  .compat-k { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#4C6B9E; }
+  .compat-v { font-size:17px; font-weight:800; letter-spacing:-.01em; margin-top:4px; }
+  .compat-s { font-size:12.5px; line-height:1.45; color:#56647C; margin-top:5px; }
+  .other { margin-top:24px; padding-top:22px; border-top:1px solid #E7ECF7; }
+  .other h2 { font-size:20px; letter-spacing:-.02em; margin:0 0 8px; }
+  .other p { font-size:14px; line-height:1.5; color:#56647C; margin:0 0 10px; }
+  .other ol { margin:0; padding-left:20px; font-size:14px; line-height:1.5; color:#33415C; }
+  .other li { margin-bottom:8px; }
+  .other code { font-size:12px; background:#F2F5FB; border-radius:6px; padding:2px 5px; }
   .footer { margin-top:30px; text-align:center; color:#8D99AE; font-size:12px; line-height:1.5; }
   @media (max-width:420px) { .wrap{padding:26px 16px 40px;} .card{padding:24px 18px 20px; border-radius:25px;} h1{font-size:30px;} .meta{grid-template-columns:1fr;} }
 </style>
@@ -58,7 +68,7 @@
   <div class="card">
     <span class="pill">✦ Установка для iPhone</span>
     <h1>DeepNotes<br>Новый год</h1>
-    <p class="lead">Конспекты из фото и PDF: настоящий DeepSeek через chat.deepseek.com, настоящий Word-документ и экспорт в «Файлы».</p>
+    <p class="lead">Конспекты из фото, PDF, PowerPoint и Word: настоящий DeepSeek через chat.deepseek.com, настоящий Word-документ и экспорт в «Файлы».</p>
 
     <a class="install" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Farturplosh-afk.github.io%2Fdeepnotes-newyear-install%2Fmanifest.xml">Установить приложение</a>
     <p class="hint">Нажмите в <b>Safari</b> на iPhone → «Установить» → подтвердите.<br>Если страница открыта во встроенном браузере — скопируйте ссылку в Safari.</p>
@@ -76,8 +86,24 @@
       <li><b>Откройте DeepNotes</b> с домашнего экрана и войдите через DeepSeek. Материалы, вложения и готовые конспекты — на устройстве.</li>
     </ol>
 
+    <div class="compat">
+      <div class="compat-k">Совместимость</div>
+      <div class="compat-v">Все iPhone 11 → 18 Pro Max · iOS 16+ · arm64</div>
+      <div class="compat-s">Один и тот же билд для всей линейки. Проверено на iPhone 11, iPhone 14 Pro Max и iPhone 17 Pro Max. iPhone 18 Pro Max — тот же arm64/iOS 16+ билд (в Xcode 26.2 симулятора такой модели ещё нет).</div>
+    </div>
+
+    <div class="other">
+      <h2>Установка на другой iPhone 11–18 Pro Max</h2>
+      <p>Кнопка выше (OTA) сработает на iPhone, чей UDID есть в профиле разработчика — сейчас это iPhone 14 Pro Max. Сам билд совместим со всеми iPhone 11–18 Pro Max. Чтобы поставить его на другой iPhone:</p>
+      <ol>
+        <li><b>Через Sideloadly / AltStore</b> — скачайте IPA ниже и установите, войдя своим Apple ID: приложение подпишется вашим сертификатом на этом iPhone. Он подойдёт для любого iPhone 11–18 Pro Max.</li>
+        <li><b>По этой же OTA-ссылке</b> — подключите iPhone к Mac (или пришлите его UDID): добавлю UDID в профиль, пересоберу, и ссылка установит приложение на него. Бесплатный Personal Team ограничен списком UDID.</li>
+        <li><b>TestFlight / App Store</b> — для установки на любые устройства без UDID нужен платный Apple Developer Program.</li>
+      </ol>
+    </div>
+
     <div class="note">
-      <b>Важно о подписи.</b> Это сборка с сертификатом <b>Apple Development (Personal Team)</b>; её профиль действует до <b>26.12.2026</b> и сейчас включает только UDID iPhone 14 Pro Max (00008120…C01E). На другое устройство установка пройдёт только после добавления его UDID в профиль и пересборки. Для установки на любое устройство без UDID нужна дистрибуция Apple Developer (Ad Hoc/TestFlight/App Store).
+      <b>Важно о подписи.</b> Это сборка с сертификатом <b>Apple Development (Personal Team)</b>; её профиль действует до <b>26.12.2026</b> и сейчас включает только UDID iPhone 14 Pro Max. На другое устройство по OTA-ссылке — только после добавления его UDID в профиль и пересборки (см. раздел выше). Для установки на любое устройство без UDID нужна дистрибуция Apple Developer (Ad Hoc/TestFlight/App Store).
     </div>
 
     <div class="downloads">
@@ -87,7 +113,7 @@
     </div>
   </div>
 
-  <div class="footer">DeepNotes Study · Новогоднее издание · 1.1.0<br>Только это приложение. Только для iPhone. Только для этого аккаунта разработчика.</div>
+  <div class="footer">DeepNotes Study · Новогоднее издание · 1.1.0 (build 4)<br>Только это приложение. Все iPhone 11–18 Pro Max, iOS 16+. Подпись — Apple Development (Артур Площик).</div>
 </div>
 </body>
 </html>
